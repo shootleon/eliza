@@ -1,0 +1,264 @@
+/* Couleurs du site */
+:root {
+  --bg: #f5f4f0;
+  --white: #ffffff;
+  --dark: #111111;
+  --blue: #1a56db;
+  --border: #e2e0da;
+  --text: #555;
+}
+
+/* Reset de base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Style général de la page */
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+/* Barre de navigation */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 60px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+}
+
+.logo {
+  height: 120px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-btn {
+  padding: 9px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark);
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nav-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.nav-btn.active {
+  background: var(--blue);
+  color: white;
+}
+
+/* Gestion des pages */
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+/* Section Accueil - maintenant plus simple (texte + stats) */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;   /* Changé en 1 colonne car le chat est supprimé */
+  gap: 60px;
+  padding: 80px 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 52px;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin: 16px 0;
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--blue);
+}
+
+h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 40px;
+  letter-spacing: -1px;
+  margin-bottom: 40px;
+}
+
+.hero p {
+  font-size: 16px;
+  color: var(--text);
+  margin-bottom: 28px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  padding: 13px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: #1444b8;
+}
+
+/* Barre des statistiques */
+.stats-bar {
+  display: flex;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.stat {
+  flex: 1;
+  padding: 36px 20px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.stat:last-child {
+  border-right: none;
+}
+
+.num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 40px;
+  color: var(--blue);
+}
+
+/* Contenu général des pages Fonctionnalités et Démo */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 60px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.grid[data-cols="3"] {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px;
+}
+
+.box p {
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 300;
+}
+
+/* Onglets et chat de la page Démo */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.tab {
+  padding: 9px 22px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.tab.active {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+
+.demo-chat {
+  max-width: 580px;
+}
+
+.scenario {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.scenario.active {
+  display: flex;
+}
+
+/* Styles des messages dans la démo */
+.demo-chat .msg.bot {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.demo-chat .msg.user {
+  background: var(--blue);
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.msg {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  max-width: 85%;
+}
+
+/* Pied de page */
+footer {
+  text-align: center;
+  padding: 28px 60px;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+}
+
+footer p {
+  font-size: 13px;
+  color: #aaa;
+}

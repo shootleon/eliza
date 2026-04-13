@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>HRflow</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- Barre de navigation principale -->
+<nav class="navbar">
+  <div class="nav-links">
+    <a class="nav-btn active" onclick="showPage('home', this)">Accueil</a>
+    <a class="nav-btn" onclick="showPage('features', this)">Fonctionnalités</a>
+    <a class="nav-btn" onclick="showPage('demo', this)">Démo</a>
+  </div>
+  <img src="logo.png" class="logo" />
+</nav>
+
+<!-- page d'accueil -->
+<section id="home" class="page active">
+  <div class="hero">
+    <div>
+      <h1>Les RH à la vitesse<br>de la <em>conversation</em></h1>
+      <p>HRflow répond instantanément aux questions RH de vos employés — sans email, sans attente.</p>
+      <a class="btn" onclick="showPage('demo', document.querySelectorAll('.nav-btn')[2])">Voir la démo</a>
+    </div>
+  </div>
+
+  <!-- Chiffres clés en bas de la page d'accueil -->
+  <div class="stats-bar">
+    <div class="stat"><span class="num">3x</span><span>Réponse RH plus rapide</span></div>
+    <div class="stat"><span class="num">80%</span><span>Demandes automatisées</span></div>
+    <div class="stat"><span class="num">24/7</span><span>Toujours disponible</span></div>
+    <div class="stat"><span class="num">92%</span><span>Satisfaction employés</span></div>
+  </div>
+</section>
+
+<!-- page fonctionnalités -->
+<section id="features" class="page">
+  <div class="container">
+    <h2>Tout ce dont vos employés ont besoin</h2>
+
+    <div class="grid" data-cols="3">
+      <div class="box"><h3>01 — Demande de congé</h3><p>Soumettez une demande de congé directement via le chatbot, sans formulaire ni email.</p></div>
+      <div class="box"><h3>02 — Solde de congé</h3><p>Consultez votre solde de congés restants en temps réel, à tout moment.</p></div>
+      <div class="box"><h3>03 — Absence ou retard</h3><p>Prévenez votre RH d'une absence ou d'un retard en quelques secondes.</p></div>
+      <div class="box"><h3>04 — Prise de rendez-vous</h3><p>Planifiez un rendez-vous avec les RH directement depuis la conversation.</p></div>
+      <div class="box"><h3>05 — Plainte anonyme</h3><p>Signalez un problème en toute confidentialité grâce au mode anonyme.</p></div>
+      <div class="box"><h3>06 — Fiche de paie</h3><p>Demandez votre fiche de paie sans passer par le service RH.</p></div>
+      <div class="box"><h3>07 — Copie de contrat</h3><p>Obtenez une copie de votre contrat de travail en quelques instants.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- page démo-->
+<section id="demo" class="page">
+  <div class="container">
+    <h2>Voyez HRflow en action</h2>
+
+    <!-- Boutons pour choisir un scénario de démonstration -->
+    <div class="tabs">
+      <button class="tab active" onclick="showScenario('conge', this)">Demande de congé</button>
+      <button class="tab" onclick="showScenario('absence', this)">Absence / Retard</button>
+      <button class="tab" onclick="showScenario('paie', this)">Fiche de paie</button>
+      <button class="tab" onclick="showScenario('plainte', this)">Plainte anonyme</button>
+    </div>
+
+    <!-- Zone du chat de démonstration -->
+    <div class="demo-chat box">
+      <div id="conge" class="scenario active">
+        <div class="msg user">Je voudrais poser 3 jours de congé la semaine prochaine.</div>
+        <div class="msg bot">Bien sûr ! Du lundi au mercredi ? Il vous reste <strong>12 jours</strong> de solde. Je soumets la demande ?</div>
+        <div class="msg user">Oui c'est parfait.</div>
+        <div class="msg bot">Demande envoyée. Vous recevrez une confirmation par email une fois approuvée.</div>
+      </div>
+
+      <div id="absence" class="scenario">
+        <div class="msg user">Je vais être en retard ce matin, vers 10h.</div>
+        <div class="msg bot">Compris. J'en informe votre responsable RH. Souhaitez-vous noter une raison ?</div>
+        <div class="msg user">Non merci, c'est bon.</div>
+        <div class="msg bot">Votre retard a bien été signalé. Bonne journée !</div>
+      </div>
+
+      <div id="paie" class="scenario">
+        <div class="msg user">J'ai besoin de ma fiche de paie du mois de mars.</div>
+        <div class="msg bot">Je vous envoie la fiche de paie de <strong>mars 2025</strong> par email. Confirmez-vous ?</div>
+        <div class="msg user">Oui merci.</div>
+        <div class="msg bot">Fiche de paie envoyée sur votre adresse professionnelle.</div>
+      </div>
+
+      <div id="plainte" class="scenario">
+        <div class="msg user">Je voudrais signaler un problème de manière anonyme.</div>
+        <div class="msg bot">Mode anonyme activé. Aucune information vous identifiant ne sera transmise. Décrivez votre situation.</div>
+        <div class="msg user">Il y a une situation de harcèlement dans mon équipe.</div>
+        <div class="msg bot">Votre signalement a été transmis confidentiellement au responsable RH. Merci de nous avoir fait confiance.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pied de page -->
+<footer>
+  <p>© 2026 HRflow — Réalisé à Epitech</p>
+</footer>
+
+<script>
+  // Change la page affichée (Accueil / Fonctionnalités / Démo)
+  function showPage(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    
+    document.getElementById(id).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  // Change le scénario dans la page Démo
+  function showScenario(id, btn) {
+    document.querySelectorAll('.scenario').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
