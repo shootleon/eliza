@@ -1,0 +1,19 @@
+# docker compose up -d in terminal then paste http://localhost:80/ in browser
+
+version: '3.8'
+
+services:
+  hrflow:
+    container_name: hrflow
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - 80:80
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+    networks:
+      - hrflow-net
+
+networks:
+  hrflow-net:
+    driver: bridge

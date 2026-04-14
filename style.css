@@ -75,10 +75,10 @@ body {
   display: block;
 }
 
-/* Section Accueil - maintenant plus simple (texte + stats) */
+/*Accueil*/
 .hero {
   display: grid;
-  grid-template-columns: 1fr;   /* Changé en 1 colonne car le chat est supprimé */
+  grid-template-columns: 1fr;
   gap: 60px;
   padding: 80px 60px;
   max-width: 1100px;
