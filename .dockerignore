@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.db-*
+data/
+frontend/admin/node_modules/
+frontend/admin/dist/

@@ -1,19 +1,39 @@
-# docker compose up -d in terminal then paste http://localhost:80/ in browser
-
-version: '3.8'
-
 services:
-  hrflow:
-    container_name: hrflow
-    image: nginx:alpine
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hrflow-backend
     restart: unless-stopped
     ports:
-      - 80:80
+      - "8000:8000"
+    environment:
+      PORT: "8000"
+      HRFLOW_DB_PATH: /app/data/hrflow_sql.db
+      DISCORD_BOT_TOKEN: ${DISCORD_BOT_TOKEN:-}
+      DISCORD_ALLOWED_CHANNEL_IDS: ${DISCORD_ALLOWED_CHANNEL_IDS:-}
     volumes:
-      - ./:/usr/share/nginx/html:ro
-    networks:
-      - hrflow-net
+      - hrflow_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health').read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
 
-networks:
-  hrflow-net:
-    driver: bridge
+  admin:
+    build:
+      context: ./frontend/admin
+      dockerfile: Dockerfile
+    container_name: hrflow-admin
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://127.0.0.1:8000}
+    ports:
+      - "5173:5173"
+
+volumes:
+  hrflow_data:
